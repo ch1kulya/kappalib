@@ -13,7 +13,7 @@ DROP FUNCTION IF EXISTS update_source_chapter_stats_update ();
 DROP INDEX IF EXISTS idx_chapters_novel_id_source_id;
 
 CREATE OR REPLACE FUNCTION update_source_chapter_stats ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN

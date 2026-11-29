@@ -4,7 +4,7 @@ ALTER TABLE sources
 CREATE INDEX idx_sources_views_count ON sources (views_count DESC);
 
 CREATE OR REPLACE FUNCTION update_source_views_count ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     IF NEW.views_count > OLD.views_count THEN

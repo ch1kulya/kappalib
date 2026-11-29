@@ -10,12 +10,16 @@ SELECT
             MAX(streak)
         FROM (
             SELECT
-                COUNT(*) AS streak FROM (
+                COUNT(*) AS streak
+            FROM (
                 SELECT
-                    udt.date - (ROW_NUMBER() OVER (ORDER BY udt.date))::int AS grp FROM user_daily_time udt
-            WHERE
-                udt.user_id = $1
-                AND udt.seconds_spent > 0) AS active_days GROUP BY grp) AS streaks), 0)::int,
+                    udt.date - (ROW_NUMBER() OVER (ORDER BY udt.date))::int AS grp
+                FROM user_daily_time udt
+                WHERE
+                    udt.user_id = $1
+                    AND udt.seconds_spent > 0) AS active_days
+            GROUP BY
+                grp) AS streaks), 0)::int,
     ((
         SELECT
             COUNT(*)
