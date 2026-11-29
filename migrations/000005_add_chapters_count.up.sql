@@ -21,7 +21,7 @@ WHERE
 CREATE INDEX IF NOT EXISTS idx_novels_chapters_count ON novels (chapters_count DESC);
 
 CREATE OR REPLACE FUNCTION update_novel_chapter_count ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     IF (TG_OP = 'INSERT') THEN

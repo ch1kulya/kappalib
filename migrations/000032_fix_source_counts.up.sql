@@ -41,7 +41,7 @@ WHERE
             source_id IS NOT NULL);
 
 CREATE OR REPLACE FUNCTION update_source_chapter_stats ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN

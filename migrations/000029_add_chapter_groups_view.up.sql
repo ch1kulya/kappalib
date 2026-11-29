@@ -32,7 +32,7 @@ CREATE UNIQUE INDEX idx_chapter_groups_pk ON chapter_groups (novel_id, updated_a
 CREATE INDEX idx_chapter_groups_updated ON chapter_groups (updated_at DESC);
 
 CREATE OR REPLACE FUNCTION refresh_chapter_groups ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     REFRESH MATERIALIZED VIEW CONCURRENTLY chapter_groups;

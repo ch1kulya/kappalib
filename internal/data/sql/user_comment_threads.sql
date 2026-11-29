@@ -39,16 +39,16 @@ FROM (
                     my_ca.comment_id = ca.comment_id
                     AND my_ca.user_id = $1
                     AND my_ca.status != 'deleted'))
-        UNION ALL
-        SELECT
-            id,
-            COALESCE(approved_at, created_at) AS last_activity
-        FROM
-            comments
-        WHERE
-            profile_id = $1
-            AND user_id != $1
-            AND status = 'approved') AS combined
+    UNION ALL
+    SELECT
+        id,
+        COALESCE(approved_at, created_at) AS last_activity
+    FROM
+        comments
+    WHERE
+        profile_id = $1
+        AND user_id != $1
+        AND status = 'approved') AS combined
 GROUP BY
     id
 ORDER BY
