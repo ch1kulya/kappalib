@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS novel_tags (
 );
 
 CREATE OR REPLACE FUNCTION update_alt_titles_norm ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     NEW.alt_titles_norm := lower(regexp_replace(COALESCE((

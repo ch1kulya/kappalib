@@ -5,7 +5,7 @@ DROP TRIGGER IF EXISTS trg_update_source_chapter_stats ON chapters;
 DROP FUNCTION IF EXISTS update_source_chapter_stats ();
 
 CREATE OR REPLACE FUNCTION update_source_chapter_stats_insert ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     WITH batch AS (
@@ -83,7 +83,7 @@ $$
 LANGUAGE plpgsql;
 
 CREATE OR REPLACE FUNCTION update_source_chapter_stats_delete ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     WITH batch AS (
@@ -154,7 +154,7 @@ $$
 LANGUAGE plpgsql;
 
 CREATE OR REPLACE FUNCTION update_source_chapter_stats_update ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     WITH old_side AS (
@@ -270,14 +270,14 @@ BEGIN
                             new_rows nr
                         WHERE
                             nr.id = c.id))
-                    AND NOT EXISTS (
-                        SELECT
-                            1
-                        FROM
-                            old_rows orr
-                        WHERE
-                            orr.novel_id = p.novel_id
-                            AND orr.source_id = p.source_id)
+            AND NOT EXISTS (
+                SELECT
+                    1
+                FROM
+                    old_rows orr
+                WHERE
+                    orr.novel_id = p.novel_id
+                    AND orr.source_id = p.source_id)
     ),
     per_source AS (
         SELECT

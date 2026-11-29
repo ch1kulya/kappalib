@@ -20,17 +20,17 @@ SELECT
                             my_ca.comment_id = ca.comment_id
                             AND my_ca.user_id = u.id
                             AND my_ca.status != 'deleted'))) + (
-                    SELECT
-                        COUNT(*)
-                    FROM
-                        comments pc
-                    WHERE
-                        pc.profile_id = u.id
-                        AND pc.user_id != u.id
-                        AND pc.status = 'approved'
-                        AND pc.approved_at > u.profile_comments_last_seen))::int
-        FROM
-            users u
-        WHERE
-            u.id = $1;
+                SELECT
+                    COUNT(*)
+                FROM
+                    comments pc
+                WHERE
+                    pc.profile_id = u.id
+                    AND pc.user_id != u.id
+                    AND pc.status = 'approved'
+                    AND pc.approved_at > u.profile_comments_last_seen))::int
+    FROM
+        users u
+    WHERE
+        u.id = $1;
 

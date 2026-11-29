@@ -14,7 +14,7 @@ CREATE INDEX idx_sources_chapters_count ON sources (chapters_count DESC);
 CREATE INDEX idx_sources_views_count ON sources (views_count DESC);
 
 CREATE OR REPLACE FUNCTION update_source_chapter_stats ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
@@ -132,7 +132,7 @@ CREATE TRIGGER trg_update_source_chapter_stats
     EXECUTE FUNCTION update_source_chapter_stats ();
 
 CREATE OR REPLACE FUNCTION update_source_views_count ()
-    RETURNS TRIGGER
+    RETURNS trigger
     AS $$
 BEGIN
     IF NEW.views_count > OLD.views_count THEN
@@ -168,9 +168,9 @@ SET
         FROM chapters c
         WHERE
             c.source_id = s.id), 0), novels_count = COALESCE((
-        SELECT
-            COUNT(DISTINCT novel_id)
-        FROM chapters c
-        WHERE
-            c.source_id = s.id), 0);
+                SELECT
+                    COUNT(DISTINCT novel_id)
+                FROM chapters c
+                WHERE
+                    c.source_id = s.id), 0);
 
