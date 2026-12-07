@@ -12,7 +12,7 @@ To get started, you will need Go version `1.27.0` and Docker with Docker Compose
 You will also need to install a hot reload utility:
 
 ```shell
-go install github.com/air-verse/air@v1.67.4
+go install github.com/air-verse/air@v1.67.5
 ```
 
 And install the templating engine for Go:
