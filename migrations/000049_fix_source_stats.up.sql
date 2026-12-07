@@ -327,7 +327,8 @@ WITH stats AS (
     WHERE
         source_id IS NOT NULL
     GROUP BY
-        source_id)
+        source_id
+)
 UPDATE
     sources s
 SET

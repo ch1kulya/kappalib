@@ -8,7 +8,8 @@ WITH counts AS (
     FROM
         chapters
     GROUP BY
-        novel_id)
+        novel_id
+)
 UPDATE
     novels n
 SET
