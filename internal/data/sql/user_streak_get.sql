@@ -11,8 +11,8 @@ WITH streaks AS (
         WHERE
             user_id = $1
             AND seconds_spent > 0) AS active_days
-    GROUP BY
-        grp
+GROUP BY
+    grp
 )
 SELECT
     COALESCE(MAX(days), 0)::int,
